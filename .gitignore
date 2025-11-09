@@ -91,6 +91,12 @@ Proto/*.xlsx
 *.sql
 *.dump
 *.bak.sql
+*.db
+*.pdb
+*pch
+*.epk
+*.pack
+*.lib
 
 # ======== SCRIPTS OR PRIVATE FILES ========
 ENV/
