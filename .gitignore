@@ -1,6 +1,26 @@
-# ===== COMPILATE / BINARIES =====
-*.exe
+# ====== CLIENT PACK: KEEP ONLY UNPACKED FOLDERS ======
+# Ignore everything inside Client-Main/pack
+Client-Main/pack/*
+
+# But keep all folders (unpacked files)
+!Client-Main/pack/**/
+!Client-Main/pack/**/*.txt
+!Client-Main/pack/**/*.py
+!Client-Main/pack/**/*.sub
+!Client-Main/pack/**/*.xml
+!Client-Main/pack/**/*.json
+!Client-Main/pack/**/*.ini
+!Client-Main/pack/**/*.cfg
+
+# ====== IGNORE PACKED FILES ======
+Client-Main/pack/*.eix
+Client-Main/pack/*.epk
+Client-Main/pack/**/*.eix
+Client-Main/pack/**/*.epk
+
+# ====== OTHER LARGE OR UNNEEDED FILES ======
 *.dll
+*.exe
 *.obj
 *.pdb
 *.exp
@@ -10,31 +30,9 @@
 *.manifest
 *.ilk
 *.idb
-core
-*.core
 *.log
 *.tmp
 *.bak
-
-# ===== BUILD FOLDERS =====
-bin/
-obj/
-Build/
-build/
-Debug/
-Release/
-x64/
-x86/
-
-# ===== CLIENT PACK FILES =====
-Client-Main/pack/
-Client-main/pack/
-Client-Main/Bin/
-Client-Main/build/
-Client-Main/Release/
-Client-Main/Debug/
-
-# ===== ARCHIVES & BIG FILES =====
 *.zip
 *.rar
 *.7z
@@ -44,14 +42,28 @@ Client-Main/Debug/
 *.iso
 *.img
 *.vdi
-*.pak
-*.epk
-*.eix
+*.dds
+*.tga
+*.gr2
+*.wav
+*.jpg
+*.png
+*.mp3
+*.ogg
 *.dat
-*.bak
-*.bak.sql
+*.pak
 
-# ===== SERVER RUNTIME FILES =====
+# ====== BUILD FOLDERS ======
+bin/
+obj/
+Build/
+build/
+Debug/
+Release/
+x64/
+x86/
+
+# ====== SERVER RUNTIME ======
 log/
 logs/
 LOGS/
@@ -64,7 +76,7 @@ usr/home/game/db/
 usr/home/game/cores/
 usr/home/game/logs/
 
-# ===== CONFIG & LOCAL FILES =====
+# ====== CONFIG & LOCAL FILES ======
 .env
 config.ini
 config.txt
