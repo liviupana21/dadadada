@@ -1,0 +1,109 @@
+# ======== COMPILATION / BUILD FILES ========
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.pdb
+*.lib
+*.exe
+*.exp
+*.ilk
+*.manifest
+*.idb
+
+# ======== BUILD / OUTPUT DIRECTORIES ========
+bin/
+obj/
+Build/
+build/
+Debug/
+Release/
+x64/
+x86/
+
+# ======== SERVER SIDE ========
+game
+db
+log/
+LOGS/
+syslog
+sys_err
+core
+cores/
+packetlog/
+*.core
+*.log
+*.bak
+*.tmp
+
+# ======== CLIENT SIDE ========
+Client/Bin/
+Client/build/
+Client/Debug/
+Client/Release/
+Client/Temp/
+Client/*.exe
+Client/*.dll
+Client/*.pdb
+Client/*.idb
+Client/*.log
+Client/core
+Client/logs/
+
+# ======== TEMPORARY / BACKUP FILES ========
+*.tmp
+*.bak
+*.old
+*.orig
+*.swp
+*.swo
+*.save
+*~
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# ======== VERSION CONTROL / EDITOR FILES ========
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# ======== ARCHIVES & LARGE FILES ========
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+*.iso
+*.vdi
+*.img
+*.bin
+*.pak
+
+# ======== PROTO / TOOLS / DB DUMPS ========
+Proto/*.txt
+Proto/*.csv
+Proto/*.xls
+Proto/*.xlsx
+*.sql
+*.dump
+*.bak.sql
+
+# ======== SCRIPTS OR PRIVATE FILES ========
+ENV/
+.env
+config.json
+config.ini
+settings_local.py
+local_settings.py
+token.txt
+secret.txt
+
+# ======== FREEBSD SERVER FILES ========
+/usr/home/game/share/
+usr/home/game/db/
+usr/home/game/logs/
+usr/home/game/cores/

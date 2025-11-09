@@ -1,0 +1,2 @@
+cd /home/s3ll_server/Srcs/Server
+gmake all -j12
