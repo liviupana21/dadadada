@@ -2128,6 +2128,12 @@ class CHARACTER : public CEntity, public CFSM, public CHorseRider
 #endif
 };
 
+#ifdef ENABLE_ITEM_ACTION_SYSTEM
+public:
+	void ItemTransactionDelete(std::vector<TItemTransactionsInfo>& v_item);
+	void ItemTransactionSell(std::vector<TItemTransactionsInfo>& v_item);
+#endif
+
 ESex GET_SEX(LPCHARACTER ch);
 
 #endif

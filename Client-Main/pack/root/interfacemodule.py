@@ -57,6 +57,9 @@ if app.ENABLE_MOVE_CHANNEL:
 if app.ENABLE_WON_EXCHANGE_WINDOW:
 	import uiWonExchange
 
+if app.ENABLE_ITEM_ACTION_SYSTEM:
+	import uiItemTransactions
+
 IsQBHide = 0
 class Interface(object):
 	CHARACTER_STATUS_TAB = 1
@@ -98,6 +101,8 @@ class Interface(object):
 		if app.ENABLE_WON_EXCHANGE_WINDOW:
 			self.wndWonExchange = None
 		event.SetInterfaceWindow(self)
+		if app.ENABLE_ITEM_ACTION_SYSTEM:
+			self.wndItemTransactions = None
 
 	def __del__(self):
 		systemSetting.DestroyInterfaceHandler()
@@ -121,6 +126,13 @@ class Interface(object):
 
 	def __MakeGuildWindow(self):
 		self.wndGuild = uiGuild.GuildWindow()
+
+	if app.ENABLE_ITEM_ACTION_SYSTEM:
+		def __MakeItemTransactions(self):
+			if self.wndItemTransactions:
+				return
+			self.wndItemTransactions = uiItemTransactions.ItemTransactions()
+			self.wndItemTransactions.Hide()
 
 	def __MakeChatWindow(self):
 
@@ -333,6 +345,9 @@ class Interface(object):
 		if app.ENABLE_ACCE_COSTUME_SYSTEM:
 			self.__MakeAcceWindow()
 
+		if app.ENABLE_ITEM_ACTION_SYSTEM:
+			self.__MakeItemTransactions()
+
 		# ACCESSORY_REFINE_ADD_METIN_STONE
 		self.__MakeItemSelectWindow()
 		# END_OF_ACCESSORY_REFINE_ADD_METIN_STONE
@@ -477,6 +492,13 @@ class Interface(object):
 		if app.ENABLE_WON_EXCHANGE_WINDOW:
 			self.wndWonExchange.Destroy()
 			self.wndWonExchange = None
+
+		if app.ENABLE_ITEM_ACTION_SYSTEM:
+			if self.wndItemTransactions:
+				self.wndItemTransactions.Close()
+				self.wndItemTransactions.Hide()
+				self.wndItemTransactions.Destroy()
+				del self.wndItemTransactions
 
 		if self.wndCubeResult:
 			self.wndCubeResult.Destroy()
@@ -1257,6 +1279,9 @@ class Interface(object):
 
 		if app.ENABLE_MOVE_CHANNEL and self.wndMoveChannel:
 			hideWindows += self.wndMoveChannel,
+		
+		if app.ENABLE_ITEM_ACTION_SYSTEM:
+			hideWindows += self.wndItemTransactions,
 
 		hideWindows = filter(lambda x:x.IsShow(), hideWindows)
 		map(lambda x:x.Hide(), hideWindows)
@@ -1770,3 +1795,26 @@ class Interface(object):
 
 	def EmptyFunction(self):
 		pass
+
+	if app.ENABLE_ITEM_ACTION_SYSTEM:
+		def IsShowItemTransactions(self):
+			return self.wndItemTransactions.IsShow()
+
+		def AppendItemTransactionsSlot(self, invenType, slotIndex):
+			if self.wndInventory.IsShow() and not self.IsShowItemTransactions():
+				self.AdjustItemTransactions()
+			self.wndItemTransactions.AppendSellSlot(invenType, slotIndex)
+			self.UpdateItemTransactionsPrice()
+
+		def RemoveItemTransactionsSlot(self, invenType, slotIndex):
+			self.wndItemTransactions.RemoveSellSlot(invenType, slotIndex)
+			self.UpdateItemTransactionsPrice()
+
+		def UpdateItemTransactionsPrice(self):
+			self.wndItemTransactions.UpdatePrice()
+			self.RefreshMarkInventoryBag()
+
+		def AdjustItemTransactions(self):
+			x, y = self.wndInventory.GetGlobalPosition()
+			x -= self.wndItemTransactions.WINDOW_WIDTH
+			self.wndItemTransactions.AdjustPosition(x, y+313+45)

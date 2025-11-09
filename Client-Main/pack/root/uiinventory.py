@@ -872,6 +872,13 @@ class InventoryWindow(ui.ScriptWindow):
 			curCursorNum = app.GetCursor()
 			if app.SELL == curCursorNum:
 				self.__SellItem(itemSlotIndex)
+			
+			elif app.ENABLE_ITEM_ACTION_SYSTEM and app.IsPressed(app.DIK_X):
+				if self.interface.wndItemTransactions.IsThisItemAdded(player.INVENTORY, itemSlotIndex):
+					self.interface.RemoveItemTransactionsSlot(player.INVENTORY, itemSlotIndex)
+				else:
+					self.interface.AppendItemToTransactionChat(player.INVENTORY, itemSlotIndex)
+				return
 
 			elif app.BUY == curCursorNum:
 				chat.AppendChat(chat.CHAT_TYPE_INFO, localeInfo.SHOP_BUY_INFO)
@@ -961,6 +968,11 @@ class InventoryWindow(ui.ScriptWindow):
 	def __DropSrcItemToDestItemInInventory(self, srcItemVID, srcItemSlotPos, dstItemSlotPos):
 		if srcItemSlotPos == dstItemSlotPos:
 			return
+		
+		if app.ENABLE_ITEM_ACTION_SYSTEM:
+			if self.interface.wndItemTransactions.IsItemInList():
+				chat.AppendChat(chat.CHAT_TYPE_INFO, localeInfo.YOU_CANNOT_MAKE_THIS)
+				return
 			
 
 		# cyh itemseal 2013 11 08
@@ -992,10 +1004,6 @@ class InventoryWindow(ui.ScriptWindow):
 		elif constInfo.ENABLE_SELF_STACK_SCROLLS and srcItemVID in (71052,71051,71084,71085):
 			self.__SendUseItemToItemPacket(srcItemSlotPos, dstItemSlotPos)
 
-		if app.ENABLE_ITEM_ACTION_SYSTEM:
-			if self.interface.wndItemTransactions.IsItemInList():
-				chat.AppendChat(chat.CHAT_TYPE_INFO, localeInfo.YOU_CANNOT_MAKE_THIS)
-				return
 
 		else:
 			#snd.PlaySound("sound/ui/drop.wav")

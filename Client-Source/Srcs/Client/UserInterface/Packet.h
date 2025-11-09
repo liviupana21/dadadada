@@ -31,7 +31,7 @@ enum
 	HEADER_CG_WHISPER							= 19,
 	HEADER_CG_ITEM_DROP2                        = 20,
 	#ifdef ENABLE_ITEM_ACTION_SYSTEM
-	HEADER_CG_ITEM_TRANSACTIONS 				= 21,
+		HEADER_CG_ITEM_TRANSACTIONS 				= 21,
 	#endif
 	//HEADER_BLANK21								= 21,
 	//HEADER_BLANK22								= 22,
@@ -2730,8 +2730,6 @@ typedef struct SAcceResult
 #endif
 
 #ifdef ENABLE_ITEM_ACTION_SYSTEM
-
-
 typedef struct SItemTransactionsCGPacket
 {
 	BYTE header;

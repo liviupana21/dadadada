@@ -167,7 +167,7 @@ class CPythonNetworkStream : public CNetworkStream, public CSingleton<CPythonNet
 		bool SendItemMovePacket(TItemPos pos, TItemPos change_pos, BYTE num);
 		bool SendItemPickUpPacket(DWORD vid);
 		#ifdef ENABLE_ITEM_ACTION_SYSTEM
-		void SendItemTransactions(BYTE transaction, const std::vector<TItemTransactionsInfo>& v_itemInfo);
+			void SendItemTransactions(BYTE transaction, const std::vector<TItemTransactionsInfo>& v_itemInfo);
 		#endif
 
 		bool SendQuickSlotAddPacket(BYTE wpos, BYTE type, BYTE pos);

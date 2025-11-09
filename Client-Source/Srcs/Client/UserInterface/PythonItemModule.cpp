@@ -684,6 +684,44 @@ PyObject* itemGetApplyPoint(PyObject* poSelf, PyObject* poArgs)
 	return Py_BuildValue("i", GetApplyPoint(iApply));
 }
 
+#ifdef ENABLE_ITEM_ACTION_SYSTEM
+PyObject* itemSendTransactions(PyObject* poSelf, PyObject* poArgs)
+{
+	BYTE transaction;
+	if (!PyTuple_GetInteger(poArgs, 0, &transaction))
+		return Py_BadArgument();
+
+	PyObject* poTupleItems = nullptr;
+	if (!PyTuple_GetObject(poArgs, 1, &poTupleItems))
+		return Py_BadArgument();
+
+	std::vector<TItemTransactionsInfo> v_itemPos;
+	v_itemPos.reserve(PyTuple_Size(poTupleItems));
+
+	for (int i = 0; i < PyTuple_Size(poTupleItems); i++)
+	{
+		PyObject* poItemSlot = nullptr;
+		TItemTransactionsInfo info;
+		WORD pos;
+		BYTE window;
+		if (!PyTuple_GetObject(poTupleItems, i, &poItemSlot))
+			return Py_BadArgument();
+
+		if (!PyTuple_GetInteger(poItemSlot, 0, &pos))
+			return Py_BadArgument();
+
+		if (!PyTuple_GetInteger(poItemSlot, 1, &window))
+			return Py_BadArgument();
+
+		info.pos = pos;
+		info.window = window;
+		v_itemPos.push_back(info);
+	}
+	CPythonNetworkStream::instance().SendItemTransactions(transaction, v_itemPos);
+	return Py_BuildNone();
+}
+#endif
+
 void initItem()
 {
 	static PyMethodDef s_methods[] =
@@ -734,6 +772,10 @@ void initItem()
 		{ "IsSealScroll",					itemIsSealScroll,						METH_VARARGS },
 		{ "GetDefaultSealDate",				itemGetDefaultSealDate,					METH_VARARGS },
 		{ "GetUnlimitedSealDate",			itemGetUnlimitedSealDate,				METH_VARARGS },
+#endif
+
+#ifdef ENABLE_ITEM_ACTION_SYSTEM
+		{ "SendTransactions",				itemSendTransactions,					METH_VARARGS },
 #endif
 
 		{ NULL,								NULL,									NULL		 },
