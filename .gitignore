@@ -1,18 +1,22 @@
-# ======== COMPILATION / BUILD FILES ========
-*.o
-*.obj
-*.a
-*.so
-*.dll
-*.pdb
-*.lib
+# ===== COMPILATE / BINARIES =====
 *.exe
+*.dll
+*.obj
+*.pdb
 *.exp
-*.ilk
+*.lib
+*.so
+*.a
 *.manifest
+*.ilk
 *.idb
+core
+*.core
+*.log
+*.tmp
+*.bak
 
-# ======== BUILD / OUTPUT DIRECTORIES ========
+# ===== BUILD FOLDERS =====
 bin/
 obj/
 Build/
@@ -21,96 +25,49 @@ Debug/
 Release/
 x64/
 x86/
+
+# ===== CLIENT PACK FILES =====
 Client-Main/pack/
+Client-main/pack/
+Client-Main/Bin/
+Client-Main/build/
+Client-Main/Release/
+Client-Main/Debug/
 
-# ======== SERVER SIDE ========
-game
-db
-log/
-LOGS/
-syslog
-sys_err
-core
-cores/
-packetlog/
-*.core
-*.log
-*.bak
-*.tmp
-
-# ======== CLIENT SIDE ========
-Client/Bin/
-Client/build/
-Client/Debug/
-Client/Release/
-Client/Temp/
-Client/*.exe
-Client/*.dll
-Client/*.pdb
-Client/*.idb
-Client/*.log
-Client/core
-Client/logs/
-
-# ======== TEMPORARY / BACKUP FILES ========
-*.tmp
-*.bak
-*.old
-*.orig
-*.swp
-*.swo
-*.save
-*~
-Thumbs.db
-.DS_Store
-desktop.ini
-
-# ======== VERSION CONTROL / EDITOR FILES ========
-.vscode/
-.idea/
-*.sublime-workspace
-*.sublime-project
-
-# ======== ARCHIVES & LARGE FILES ========
+# ===== ARCHIVES & BIG FILES =====
 *.zip
 *.rar
 *.7z
 *.tar
-*.tar.gz
 *.tgz
+*.tar.gz
 *.iso
-*.vdi
 *.img
-*.bin
+*.vdi
 *.pak
-
-# ======== PROTO / TOOLS / DB DUMPS ========
-Proto/*.txt
-Proto/*.csv
-Proto/*.xls
-Proto/*.xlsx
-*.sql
-*.dump
-*.bak.sql
-*.db
-*.pdb
-*pch
 *.epk
-*.pack
-*.lib
+*.eix
+*.dat
+*.bak
+*.bak.sql
 
-# ======== SCRIPTS OR PRIVATE FILES ========
-ENV/
+# ===== SERVER RUNTIME FILES =====
+log/
+logs/
+LOGS/
+packetlog/
+cores/
+syslog
+sys_err
+share/
+usr/home/game/db/
+usr/home/game/cores/
+usr/home/game/logs/
+
+# ===== CONFIG & LOCAL FILES =====
 .env
-config.json
 config.ini
+config.txt
 settings_local.py
-local_settings.py
 token.txt
 secret.txt
-
-# ======== FREEBSD SERVER FILES ========
-/usr/home/game/share/
-usr/home/game/db/
-usr/home/game/logs/
-usr/home/game/cores/
